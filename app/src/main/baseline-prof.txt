@@ -1,0 +1,5 @@
+HSPLcom/yogi/photos/**->**(**)**
+Lcom/yogi/photos/**;
+HSPLandroidx/recyclerview/widget/**->**(**)**
+Landroidx/recyclerview/widget/**;
+HSPLkotlin/**->**(**)**
