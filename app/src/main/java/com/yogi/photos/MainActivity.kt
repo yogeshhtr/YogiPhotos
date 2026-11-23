@@ -264,16 +264,16 @@ class MainActivity : AppCompatActivity() {
                     2 -> (vh.itemView as TextView).text = r.text
                     else -> {
                         val c = vh.itemView as Cell
-                        val it = r.item ?: return
-                        c.bind(it, selection.contains(it.id), selection.isNotEmpty(), Media.isFav(it), rv.width / glm.spanCount)
+                        val item = r.item ?: return
+                        c.bind(item, selection.contains(item.id), selection.isNotEmpty(), Media.isFav(item), rv.width / glm.spanCount)
                         c.setOnClickListener {
                             when {
-                                selection.isNotEmpty() || trash -> { if (!selection.remove(it.id)) selection.add(it.id); notifyItemChanged(p); drawSel() }
+                                selection.isNotEmpty() || trash -> { if (!selection.remove(item.id)) selection.add(item.id); notifyItemChanged(p); drawSel() }
                                 else -> openViewer(items, r.index)
                             }
                         }
                         c.setOnLongClickListener {
-                            if (!selection.remove(it.id)) selection.add(it.id)
+                            if (!selection.remove(item.id)) selection.add(item.id)
                             notifyDataSetChanged()
                             drawSel()
                             true
